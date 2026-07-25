@@ -1,20 +1,20 @@
 {
-  "name": "my-app",
+  "name": "ponder-cache-reference-repro",
   "version": "0.0.1",
   "private": true,
   "type": "module",
   "scripts": {
+    "repro": "bash scripts/repro.sh",
     "dev": "bun --bun ponder dev",
     "start": "bun --bun ponder start",
     "db": "bun --bun ponder db",
     "codegen": "bun --bun ponder codegen",
-    "lint": "eslint .",
+    "lint": "eslint --ext .ts .",
     "typecheck": "tsc"
   },
   "dependencies": {
-    "ponder": "^0.17.1",
     "hono": "^4.5.0",
-    "viem": "2.35.0"
+    "ponder": "0.17.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

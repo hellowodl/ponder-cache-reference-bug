@@ -6,8 +6,7 @@
       "name": "my-app",
       "dependencies": {
         "hono": "^4.5.0",
-        "ponder": "^0.17.1",
-        "viem": "2.35.0",
+        "ponder": "0.17.1",
       },
       "devDependencies": {
         "@types/node": "^22.0.0",

@@ -16,3 +16,10 @@ yarn-error.log*
 # Ponder
 /generated/
 /.ponder/
+
+# Foundry
+/cache/
+/out/
+# CocoIndex Code (ccc)
+/.cocoindex_code/
+.direnv
