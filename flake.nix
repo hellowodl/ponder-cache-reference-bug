@@ -1,5 +1,5 @@
 {
-  description = "NixOS module with Bun and the Ethereum Foundry toolkit";
+  description = "Development environment for the Ponder cache reproduction";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -19,6 +19,8 @@
 
         environment.systemPackages = with pkgs; [
           bun
+          nodejs_26
+          jq
           foundry # Ethereum toolkit: forge, cast, anvil, and chisel
         ];
       };
@@ -33,6 +35,8 @@
           default = pkgs.mkShell {
             packages = with pkgs; [
               bun
+              nodejs_26
+              jq
               foundry
             ];
           };

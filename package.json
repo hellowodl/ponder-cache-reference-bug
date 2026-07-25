@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "repro": "bash scripts/repro.sh",
+    "repro": "bun run repro:node && bun run repro:bun",
+    "repro:node": "PONDER_RUNTIME=node bash scripts/repro.sh",
+    "repro:bun": "PONDER_RUNTIME=bun bash scripts/repro.sh",
     "dev": "bun --bun ponder dev",
     "start": "bun --bun ponder start",
     "db": "bun --bun ponder db",

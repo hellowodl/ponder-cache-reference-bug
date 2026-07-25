@@ -8,11 +8,20 @@ in-memory cache row, so the previously returned row changes underneath the calle
 
 Requires Bun, Foundry (`anvil`, `cast`, `forge`), and `jq`.
 
+Run the reproduction under both Node.js and Bun:
+
 ```sh
 bun run repro
 ```
 
-That one command:
+Or run one runtime individually:
+
+```sh
+bun run repro:node
+bun run repro:bun
+```
+
+Each reproduction:
 
 1. starts Anvil on port 8545;
 2. deploys `contracts/CacheReferenceRepro.sol`, whose constructor emits values

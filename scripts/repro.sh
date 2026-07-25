@@ -6,6 +6,7 @@ cd "$ROOT"
 
 RPC_URL="http://127.0.0.1:${ANVIL_PORT:-8545}"
 PONDER_PORT="${PONDER_PORT:-42069}"
+PONDER_RUNTIME="${PONDER_RUNTIME:-bun}"
 PRIVATE_KEY="0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
 LOG_DIR=".ponder/repro-logs"
 ANVIL_LOG="$LOG_DIR/anvil.log"
@@ -21,12 +22,21 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-for command in anvil cast forge jq bun; do
+for command in anvil cast forge jq "$PONDER_RUNTIME"; do
   command -v "$command" >/dev/null || {
     echo "Missing required command: $command" >&2
     exit 1
   }
 done
+
+case "$PONDER_RUNTIME" in
+  bun) ponder_command=(bun --bun ponder) ;;
+  node) ponder_command=(node node_modules/ponder/dist/esm/bin/ponder.js) ;;
+  *)
+    echo "PONDER_RUNTIME must be 'bun' or 'node'." >&2
+    exit 1
+    ;;
+esac
 
 rm -rf .ponder/pglite "$LOG_DIR"
 mkdir -p "$LOG_DIR"
@@ -59,12 +69,12 @@ deployment="$(forge create contracts/CacheReferenceRepro.sol:CacheReferenceRepro
   --rpc-url "$RPC_URL" \
   --private-key "$PRIVATE_KEY")"
 contract_address="$(jq -er '.deployedTo' <<<"$deployment")"
-echo "[runner] deployed at $contract_address; starting ponder dev with PGlite"
+echo "[runner] deployed at $contract_address; starting ponder dev with PGlite using $PONDER_RUNTIME"
 
 CONTRACT_ADDRESS="$contract_address" \
 PONDER_RPC_URL="$RPC_URL" \
 NO_COLOR=1 \
-bun --bun ponder dev --disable-ui --port "$PONDER_PORT" >"$PONDER_LOG" 2>&1 &
+"${ponder_command[@]}" dev --disable-ui --port "$PONDER_PORT" >"$PONDER_LOG" 2>&1 &
 PONDER_PID=$!
 
 for _ in $(seq 1 300); do
